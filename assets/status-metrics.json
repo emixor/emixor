@@ -1,0 +1,34 @@
+{
+ "account_created": "2025-08-06",
+ "checks_total": 792,
+ "ctf": {
+  "place": null,
+  "rating": 86.97,
+  "source": "ctftime.org/team/409256, read 2026-12-31: sum of 2026 rating points",
+  "team": "The Valkyries"
+ },
+ "generated": "2027-01-01",
+ "languages": [
+  [
+   "TypeScript",
+   5,
+   "#3178c6"
+  ],
+  [
+   "Python",
+   5,
+   "#3572a5"
+  ]
+ ],
+ "pr_merged": 1,
+ "pr_open": 1,
+ "pr_total": 5,
+ "public_repos": 10,
+ "show_icons": true,
+ "sources": {
+  "account_created": "GitHub connector get_me, 2027-01-01",
+  "checks_total": "JOLDA 268 tests + PySOC 80 tests + MahallaPulse 35 API and 29 browser checks + AYTU 380 checks (repository READMEs, 2026-12-31)",
+  "pr_total": "search author:emixor is:pr: 8 total, 5 in repositories not owned by emixor",
+  "public_repos": "search user:emixor is:public, 10 own public repositories"
+ }
+}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 526" width="860" role="img" aria-label="Kazakhstan drawn as a grid of 1,831 dots on a dark panel. Every few seconds a turquoise wave lights the dots outward from Shymkent, which is marked in gold.">
+<title>Kazakhstan as a grid of dots, with a wave of light spreading from Shymkent</title>
+<defs>
+<clipPath id="card"><rect x="0" y="0" width="860" height="526" rx="14"/></clipPath>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5cf0ff" stop-opacity="0"/><stop offset="1" stop-color="#5cf0ff" stop-opacity="0.11"/></linearGradient>
+<mask id="wave" maskUnits="userSpaceOnUse" x="0" y="0" width="860" height="526">
+<circle cx="481.8" cy="414.1" r="0" fill="none" stroke="#fff" stroke-width="150" opacity="0.22"><animate attributeName="r" values="0;0;560;560" keyTimes="0;0.03;0.33;1" dur="9.0s" repeatCount="indefinite"/></circle>
+<circle cx="481.8" cy="414.1" r="0" fill="none" stroke="#fff" stroke-width="80" opacity="0.6"><animate attributeName="r" values="0;0;560;560" keyTimes="0;0.03;0.33;1" dur="9.0s" repeatCount="indefinite"/></circle>
+<circle cx="481.8" cy="414.1" r="0" fill="none" stroke="#fff" stroke-width="36" opacity="1"><animate attributeName="r" values="0;0;560;560" keyTimes="0;0.03;0.33;1" dur="9.0s" repeatCount="indefinite"/></circle>
+</mask>
+<path id="dots" d="M465.0 35.0H485.01M505.0 35.0H505.01M445.0 45.0H505.01M405.0 55.0H505.01M365.0 65.0H505.01M525.0 65.0H535.01M615.0 65.0H615.01M315.0 75.0H555.01M595.0 75.0H615.01M325.0 85.0H565.01M585.0 85.0H635.01M335.0 95.0H645.01M315.0 105.0H645.01M315.0 115.0H655.01M315.0 125.0H655.01M305.0 135.0H665.01M115.0 145.0H145.01M325.0 145.0H515.01M615.0 145.0H675.01M95.0 155.0H175.01M325.0 155.0H515.01M615.0 155.0H675.01M695.0 155.0H705.01M85.0 165.0H175.01M195.0 165.0H195.01M225.0 165.0H265.01M295.0 165.0H295.01M325.0 165.0H515.01M615.0 165.0H705.01M745.0 165.0H755.01M75.0 175.0H765.01M45.0 185.0H55.01M75.0 185.0H775.01M45.0 195.0H785.01M35.0 205.0H815.01M45.0 215.0H815.01M35.0 225.0H815.01M35.0 235.0H795.01M45.0 245.0H795.01M65.0 255.0H795.01M75.0 265.0H795.01M75.0 275.0H115.01M135.0 275.0H745.01M765.0 275.0H785.01M75.0 285.0H95.01M165.0 285.0H735.01M165.0 295.0H735.01M165.0 305.0H735.01M155.0 315.0H725.01M125.0 325.0H145.01M165.0 325.0H235.01M275.0 325.0H735.01M125.0 335.0H205.01M295.0 335.0H685.01M125.0 345.0H205.01M305.0 345.0H685.01M105.0 355.0H205.01M315.0 355.0H685.01M115.0 365.0H205.01M325.0 365.0H685.01M125.0 375.0H205.01M335.0 375.0H375.01M395.0 375.0H625.01M125.0 385.0H205.01M405.0 385.0H625.01M135.0 395.0H205.01M415.0 395.0H485.01M155.0 405.0H205.01M415.0 405.0H465.01M675.0 405.0H685.01M155.0 415.0H165.01M185.0 415.0H205.01M415.0 415.0H465.01M195.0 425.0H205.01M425.0 425.0H465.01M205.0 435.0H205.01M425.0 435.0H475.01M425.0 445.0H465.01M455.0 455.0H455.01"/>
+</defs>
+<g clip-path="url(#card)">
+<rect x="0" y="0" width="860" height="526" fill="#0b1621"/>
+<g><animateTransform attributeName="transform" type="rotate" values="190 481.8 414.1;350 481.8 414.1;190 481.8 414.1" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="16s" repeatCount="indefinite"/><path d="M 481.8 414.1 L 581.8 414.1 A 100 100 0 0 1 551.2 486.0 Z" fill="url(#sweep)"/><line x1="481.8" y1="414.1" x2="581.8" y2="414.1" stroke="#5cf0ff" stroke-width="1.2" stroke-opacity="0.55"/></g>
+<use href="#dots" stroke="#2a7a8c" fill="none" stroke-linecap="round" stroke-width="4.6" stroke-dasharray="0 10.0"/>
+<use href="#dots" stroke="#5cf0ff" fill="none" stroke-linecap="round" stroke-width="4.6" stroke-dasharray="0 10.0" mask="url(#wave)"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<circle cx="518.1" cy="153.9" r="3.2" fill="none" stroke="#9db6c2" stroke-width="1.4"/>
+<text x="531.1" y="158.9" font-size="16" fill="#0b1621" stroke="#0b1621" stroke-width="5" stroke-linejoin="round">Astana</text><text x="531.1" y="158.9" font-size="16" fill="#9db6c2">Astana</text>
+<circle cx="625.0" cy="386.8" r="3.2" fill="none" stroke="#9db6c2" stroke-width="1.4"/>
+<text x="638.0" y="391.8" font-size="16" fill="#0b1621" stroke="#0b1621" stroke-width="5" stroke-linejoin="round">Almaty</text><text x="638.0" y="391.8" font-size="16" fill="#9db6c2">Almaty</text>
+<g>
+<circle cx="481.8" cy="414.1" r="6" fill="none" stroke="#5cf0ff" stroke-width="1.6"><animate attributeName="r" values="6;30" dur="2.6s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.85;0" dur="2.6s" begin="0s" repeatCount="indefinite"/></circle>
+<circle cx="481.8" cy="414.1" r="6" fill="none" stroke="#5cf0ff" stroke-width="1.6"><animate attributeName="r" values="6;30" dur="2.6s" begin="1.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.85;0" dur="2.6s" begin="1.3s" repeatCount="indefinite"/></circle>
+<circle cx="481.8" cy="414.1" r="9" fill="#0b1621"/>
+<circle cx="481.8" cy="414.1" r="5.5" fill="#f6c945"/>
+<text x="496.8" y="421.1" font-size="19" fill="#0b1621" stroke="#0b1621" stroke-width="5" stroke-linejoin="round" font-weight="600">Shymkent</text><text x="496.8" y="421.1" font-size="19" fill="#f6c945" font-weight="600">Shymkent</text>
+<text x="496.8" y="439.1" font-size="14" fill="#0b1621" stroke="#0b1621" stroke-width="5" stroke-linejoin="round">42.31 N, 69.60 E</text><text x="496.8" y="439.1" font-size="14" fill="#9db6c2">42.31 N, 69.60 E</text>
+</g>
+<g><animate attributeName="opacity" values="0;1" dur="1.2s" begin="0.6s" fill="freeze"/><text x="30.0" y="504.0" font-size="15" fill="#0b1621" stroke="#0b1621" stroke-width="5" stroke-linejoin="round" font-style="italic">1,831 dots. One of them is me.</text><text x="30.0" y="504.0" font-size="15" fill="#6f8f9d" font-style="italic">1,831 dots. One of them is me.</text></g>
+<g stroke="#6f8f9d" stroke-width="1.4">
+<line x1="697.8" y1="500.0" x2="830.0" y2="500.0"/>
+<line x1="697.8" y1="496.0" x2="697.8" y2="504.0"/>
+<line x1="830.0" y1="496.0" x2="830.0" y2="504.0"/>
+</g>
+<text x="830.0" y="491.0" font-size="13" fill="#0b1621" stroke="#0b1621" stroke-width="5" stroke-linejoin="round" text-anchor="end">500 km</text><text x="830.0" y="491.0" font-size="13" fill="#6f8f9d" text-anchor="end">500 km</text>
+</g>
+</g>
+<rect x="0.5" y="0.5" width="859" height="525" rx="14" fill="none" stroke="#1d3d4d"/>
+</svg>
