@@ -16,6 +16,8 @@ Metrics file format (all keys optional except where noted):
   "public_repos": 10,
   "pr_total": 5, "pr_merged": 1, "pr_open": 1,
   "ctf": {"team": "The Valkyries", "rating": 86.97, "place": null} | null,
+  "last_commit": "2026-12-25",       # date of the most recent commit
+  "fall_target": "2027-09-01",        # the date the Fall 2027 countdown points at
   "languages": [["TypeScript", 123456, "#3178c6"], ...]
 }
 """
@@ -84,18 +86,44 @@ def fetch_metrics(cache):
         d = http_json("https://api.github.com/users/%s/repos?per_page=100&type=public" % USER, headers)
         langs = {}
         for r in d:
-            if r.get("fork"):
+            # Forks are left out, and so is the profile repository itself, which only holds this page.
+            if r.get("fork") or r.get("name") == USER:
                 continue
             lang = r.get("language") or "Other"
             langs[lang] = langs.get(lang, 0) + 1
+        if not langs:
+            raise KeyError("no public repositories in the response")
         rows = sorted(langs.items(), key=lambda kv: (-kv[1], kv[0]))
         return {"public_repos": sum(langs.values()),
                 "languages": [[k, v, LANG_COLORS.get(k, "#5a7d8c")] for k, v in rows]}
 
+    def pushed():
+        # Date of his most recent commit in any repository except this profile one, whose only
+        # commits by him are edits to this page. Falls back to the newest push to one of his own
+        # public repositories, which skips the profile repository for the same reason.
+        try:
+            q = urllib.parse.quote("author:%s" % USER)
+            d = http_json("https://api.github.com/search/commits?sort=committer-date&order=desc&per_page=10&q=" + q,
+                          {**headers, "Accept": "application/vnd.github.cloak-preview+json"})
+            for it in d.get("items", []):
+                full = (it.get("repository") or {}).get("full_name", "")
+                if full.lower() != "%s/%s" % (USER, USER):
+                    return {"last_commit": it["commit"]["committer"]["date"][:10]}
+            raise KeyError("no commit outside the profile repository")
+        except (OSError, ValueError, KeyError, IndexError):
+            d = http_json("https://api.github.com/users/%s/repos?per_page=100&sort=pushed&direction=desc"
+                          % USER, headers)
+            dates = [r["pushed_at"][:10] for r in d
+                     if not r.get("fork") and r.get("name") != USER]
+            return {"last_commit": max(dates)} if dates else None
+
     def prs():
         # Only pull requests opened in repositories he does not own count as "sent upstream".
         base = "https://api.github.com/search/issues?per_page=100&q=" + urllib.parse.quote("author:%s is:pr" % USER)
-        items = http_json(base, headers).get("items", [])
+        data = http_json(base, headers)
+        if "items" not in data:
+            raise KeyError("no items in the search response")
+        items = data["items"]
         mine = "/repos/%s/" % USER
         upstream = [it for it in items if mine not in it.get("repository_url", "")]
         return {"pr_total": len(upstream),
@@ -105,15 +133,36 @@ def fetch_metrics(cache):
     def ctf():
         d = http_json("https://ctftime.org/api/v1/teams/%d/" % CTFTIME_TEAM)
         rating = d.get("rating") or {}
+        points = float(rating.get("rating_points") or 0)
+        if not points:
+            # An answer without rating points keeps the cached rating instead of blanking the tile.
+            raise KeyError("no rating points in the CTFtime response")
         return {"ctf": {"team": d.get("name", "The Valkyries"),
-                        "rating": float(rating.get("rating_points") or 0) or None,
+                        "rating": points,
                         "place": rating.get("rating_place")}}
 
     attempt("account", account)
     attempt("repos", repos)
+    attempt("last commit", pushed)
     attempt("prs", prs)
     attempt("ctftime", ctf)
     return m
+
+
+def days_since(day):
+    """Whole days between a date string and today, or None."""
+    if not day:
+        return None
+    y, mo, d = (int(x) for x in day[:10].split("-"))
+    return (dt.date.today() - dt.date(y, mo, d)).days
+
+
+def days_until(day):
+    """Whole days from today to a date string, never below zero, or None."""
+    if not day:
+        return None
+    y, mo, d = (int(x) for x in day[:10].split("-"))
+    return max(0, (dt.date(y, mo, d) - dt.date.today()).days)
 
 
 def days_on_github(m):
@@ -175,18 +224,19 @@ def render(m):
 
     # Labels are tuples of lines so long ones wrap instead of colliding with the next figure.
     tiles = [
-        [m.get("checks_total"), ("automated checks in", "four public repos")],
-        [days_on_github(m), ("days on GitHub",)],
-        [m.get("public_repos"), ("own public", "repositories")],
-        [m.get("pr_total"), ("pull requests sent", "upstream")],
-        [(m.get("ctf") or {}).get("rating"), ("CTFtime rating",)],
+        [m.get("checks_total"), ("automated checks", "in public repos")],
+        [days_on_github(m), ("days on", "GitHub")],
+        [days_since(m.get("last_commit")), ("days since", "my last commit")],
+        [days_until(m.get("fall_target")), ("days until", "Fall 2027")],
+        [m.get("pr_total"), ("pull requests", "sent upstream")],
+        [(m.get("ctf") or {}).get("rating"), ("CTFtime", "rating")],
     ]
     tile_w = (W - 2 * PAD) / len(tiles)
     top = 30
     out = []
     out.append('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" role="img" '
                'aria-label="@@ARIA@@">' % (W, H, W))
-    out.append('<title>Status board, refreshed daily from the GitHub and CTFtime APIs</title>')
+    out.append('<title>Status board, refreshed every six hours from the GitHub and CTFtime APIs</title>')
     out.append('<rect x="0" y="0" width="%d" height="%d" rx="14" fill="%s"/>' % (W, H, PANEL))
     out.append('<g font-family="%s">' % FONT)
     for i, (value, label) in enumerate(tiles):
@@ -196,10 +246,10 @@ def render(m):
         out.append('<text x="%.1f" y="%d" font-size="34" font-weight="700" fill="%s" '
                    'style="font-variant-numeric:tabular-nums">%s</text>' % (cx, top + 38, TEXT, esc(shown)))
         for n, line in enumerate(label):
-            out.append('<text x="%.1f" y="%d" font-size="13" fill="%s">%s</text>' % (cx, top + 60 + 16 * n, MUTED, esc(line)))
+            out.append('<text x="%.1f" y="%d" font-size="12.5" fill="%s">%s</text>' % (cx, top + 60 + 16 * n, MUTED, esc(line)))
         if i:
             out.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="%s"/>' % (
-                cx - 16, top + 8, cx - 16, top + 76, PANEL_EDGE))
+                cx - 12, top + 8, cx - 12, top + 76, PANEL_EDGE))
 
     rows = percent_rows(m)
     bar_y = 122
@@ -237,8 +287,8 @@ def render(m):
     note_y = H - 20
     out.append('<circle cx="%d" cy="%d" r="4" fill="%s"><animate attributeName="opacity" values="1;0.25;1" '
                'dur="2.4s" repeatCount="indefinite"/></circle>' % (PAD + 4, note_y - 4, TURQUOISE))
-    out.append('<text x="%d" y="%d" font-size="12" fill="%s">live, refreshed daily from the GitHub and CTFtime '
-               'APIs, updated %s</text>' % (PAD + 16, note_y, DIM, esc(m.get("generated", ""))))
+    out.append('<text x="%d" y="%d" font-size="12" fill="%s">live, refreshed every six hours, '
+               'updated %s</text>' % (PAD + 16, note_y, DIM, esc(m.get("generated", ""))))
     if m.get("note"):
         out.append('<text x="%d" y="%d" font-size="12" fill="%s" text-anchor="end">%s</text>' % (
             W - PAD, note_y, DIM, esc(m["note"])))

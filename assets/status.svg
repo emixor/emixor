@@ -1,24 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 206" width="860" role="img" aria-label="Live status: 792 automated checks in four public repos, 513 days on GitHub, 10 own public repositories, 5 pull requests sent upstream, 86.97 CTFtime rating. Primary language of each public repository: TypeScript 5, Python 5.">
-<title>Status board, refreshed daily from the GitHub and CTFtime APIs</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 206" width="860" role="img" aria-label="Live status: 792 automated checks in public repos, 513 days on GitHub, 22 days since my last commit, 243 days until Fall 2027, 5 pull requests sent upstream, 86.97 CTFtime rating. Primary language of each public repository: TypeScript 5, Python 5.">
+<title>Status board, refreshed every six hours from the GitHub and CTFtime APIs</title>
 <rect x="0" y="0" width="860" height="206" rx="14" fill="#0b1621"/>
 <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
 <text x="30.0" y="68" font-size="34" font-weight="700" fill="#e8f4f8" style="font-variant-numeric:tabular-nums">792</text>
-<text x="30.0" y="90" font-size="13" fill="#9db6c2">automated checks in</text>
-<text x="30.0" y="106" font-size="13" fill="#9db6c2">four public repos</text>
-<text x="190.0" y="68" font-size="34" font-weight="700" fill="#e8f4f8" style="font-variant-numeric:tabular-nums">513</text>
-<text x="190.0" y="90" font-size="13" fill="#9db6c2">days on GitHub</text>
-<line x1="174.0" y1="38" x2="174.0" y2="106" stroke="#1d3d4d"/>
-<text x="350.0" y="68" font-size="34" font-weight="700" fill="#e8f4f8" style="font-variant-numeric:tabular-nums">10</text>
-<text x="350.0" y="90" font-size="13" fill="#9db6c2">own public</text>
-<text x="350.0" y="106" font-size="13" fill="#9db6c2">repositories</text>
-<line x1="334.0" y1="38" x2="334.0" y2="106" stroke="#1d3d4d"/>
-<text x="510.0" y="68" font-size="34" font-weight="700" fill="#e8f4f8" style="font-variant-numeric:tabular-nums">5</text>
-<text x="510.0" y="90" font-size="13" fill="#9db6c2">pull requests sent</text>
-<text x="510.0" y="106" font-size="13" fill="#9db6c2">upstream</text>
-<line x1="494.0" y1="38" x2="494.0" y2="106" stroke="#1d3d4d"/>
-<text x="670.0" y="68" font-size="34" font-weight="700" fill="#e8f4f8" style="font-variant-numeric:tabular-nums">86.97</text>
-<text x="670.0" y="90" font-size="13" fill="#9db6c2">CTFtime rating</text>
-<line x1="654.0" y1="38" x2="654.0" y2="106" stroke="#1d3d4d"/>
+<text x="30.0" y="90" font-size="12.5" fill="#9db6c2">automated checks</text>
+<text x="30.0" y="106" font-size="12.5" fill="#9db6c2">in public repos</text>
+<text x="163.3" y="68" font-size="34" font-weight="700" fill="#e8f4f8" style="font-variant-numeric:tabular-nums">513</text>
+<text x="163.3" y="90" font-size="12.5" fill="#9db6c2">days on</text>
+<text x="163.3" y="106" font-size="12.5" fill="#9db6c2">GitHub</text>
+<line x1="151.3" y1="38" x2="151.3" y2="106" stroke="#1d3d4d"/>
+<text x="296.7" y="68" font-size="34" font-weight="700" fill="#e8f4f8" style="font-variant-numeric:tabular-nums">22</text>
+<text x="296.7" y="90" font-size="12.5" fill="#9db6c2">days since</text>
+<text x="296.7" y="106" font-size="12.5" fill="#9db6c2">my last commit</text>
+<line x1="284.7" y1="38" x2="284.7" y2="106" stroke="#1d3d4d"/>
+<text x="430.0" y="68" font-size="34" font-weight="700" fill="#e8f4f8" style="font-variant-numeric:tabular-nums">243</text>
+<text x="430.0" y="90" font-size="12.5" fill="#9db6c2">days until</text>
+<text x="430.0" y="106" font-size="12.5" fill="#9db6c2">Fall 2027</text>
+<line x1="418.0" y1="38" x2="418.0" y2="106" stroke="#1d3d4d"/>
+<text x="563.3" y="68" font-size="34" font-weight="700" fill="#e8f4f8" style="font-variant-numeric:tabular-nums">5</text>
+<text x="563.3" y="90" font-size="12.5" fill="#9db6c2">pull requests</text>
+<text x="563.3" y="106" font-size="12.5" fill="#9db6c2">sent upstream</text>
+<line x1="551.3" y1="38" x2="551.3" y2="106" stroke="#1d3d4d"/>
+<text x="696.7" y="68" font-size="34" font-weight="700" fill="#e8f4f8" style="font-variant-numeric:tabular-nums">86.97</text>
+<text x="696.7" y="90" font-size="12.5" fill="#9db6c2">CTFtime</text>
+<text x="696.7" y="106" font-size="12.5" fill="#9db6c2">rating</text>
+<line x1="684.7" y1="38" x2="684.7" y2="106" stroke="#1d3d4d"/>
 <rect x="30.00" y="122" width="400.00" height="10" fill="#3178c6"/>
 <rect x="430.00" y="122" width="400.00" height="10" fill="#3572a5"/>
 <circle cx="34.0" cy="146" r="4" fill="#3178c6"/>
@@ -26,7 +32,8 @@
 <circle cx="163.4" cy="146" r="4" fill="#3572a5"/>
 <text x="172.4" y="150" font-size="13" fill="#9db6c2">Python 5</text>
 <circle cx="34" cy="182" r="4" fill="#5cf0ff"><animate attributeName="opacity" values="1;0.25;1" dur="2.4s" repeatCount="indefinite"/></circle>
-<text x="46" y="186" font-size="12" fill="#6f8f9d">live, refreshed daily from the GitHub and CTFtime APIs, updated 2027-01-01</text>
+<text x="46" y="186" font-size="12" fill="#6f8f9d">live, refreshed every six hours, updated 2027-01-01</text>
+<text x="830" y="186" font-size="12" fill="#6f8f9d" text-anchor="end">public data from the GitHub and CTFtime APIs</text>
 </g>
 <rect x="0.5" y="0.5" width="859" height="205" rx="14" fill="none" stroke="#1d3d4d"/>
 </svg>

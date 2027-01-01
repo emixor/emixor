@@ -2,7 +2,7 @@
 
 I'm Emir Bakhtbek, 17, from Shymkent. I build open tools for problems within walking distance, and I test them until the numbers in the README are true.
 
-<img src="assets/status.svg" alt="Live status: days on GitHub, own public repositories, pull requests sent upstream, the team's CTFtime rating, the primary language of each public repository, and the tools I build with." width="100%">
+<img src="assets/status.svg" alt="Live status: automated checks in public repos, days on GitHub, days since my last commit, days until Fall 2027, pull requests sent upstream, the team's CTFtime rating, the primary language of each public repository, and the tools I build with." width="100%">
 
 ### Shipped
 
@@ -28,7 +28,7 @@ Smaller ones: [pysoc](https://github.com/emixor/pysoc) (80 tests, zero runtime d
 | Fix the embed layout pythoninfo failure | [cpython #149926](https://github.com/python/cpython/pull/149926) | Closed |
 
 <details>
-<summary>CTF season 2026, all eight events</summary>
+<summary>CTF season 2026, all eight events
 
 I founded and captain The Valkyries, my school's CTF team ([CTFtime 409256](https://ctftime.org/team/409256)). Our motto is "We warn, never threaten." This was our first season, and the table keeps every result, including the 680th.
 
